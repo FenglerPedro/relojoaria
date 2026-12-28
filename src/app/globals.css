@@ -92,16 +92,19 @@ button, input { font: inherit; color: inherit; }
 .modelo dl div { display: grid; grid-template-columns: 7.5rem 1fr; padding: .55rem 0; border-top: 1px solid #ffffff1f; }
 .modelo dt { color: var(--medio); }
 .preco { font-size: 1.375rem; font-weight: 500; }
+.modelo { margin-top: -1px; }
 .abend { background: linear-gradient(#3d190b, #6a2f16 45%, #2a1108 85%, #0a0605); }
 .abend .texto, .morgen .texto { margin-left: auto; }
 .abend .sentido { color: #f0b487; } .abend dt { color: #e2b896; }
 .mitternacht { background: radial-gradient(60% 70% at 76% 50%, #23130b, #0a0605 75%); }
-.morgen { color: #210d05; background: linear-gradient(#0a0605, #6b3318 14%, #bd8050 38%, #d9a577 72%, #c58a5a); padding-block: 12rem 8rem; transition: color .6s; }
+.morgen { color: #210d05; background: linear-gradient(#0a0605, #6b3318 14%, #bd8050 38%, #d9a577 72%, #c58a5a); padding-block: 12rem 8rem; }
+.morgen dd { color: #210d05; }
 .morgen .sentido, .morgen dt { color: #55250f; }
 .morgen dl div { border-color: #210d0533; }
 .morgen .botao { background: #210d05; color: #ffdfbd; }
 .morgen .botao:hover { background: #3b1a0c; }
-[data-noite] .morgen { color: var(--claro); }
+[data-noite] .morgen, [data-noite] .morgen dd { color: var(--claro); }
+[data-noite] .morgen dl div { border-color: #ffffff1f; }
 [data-noite] .morgen :is(.sentido, dt) { color: var(--medio); }
 [data-noite] .morgen .botao { background: var(--reflexo); color: #210d05; }
 

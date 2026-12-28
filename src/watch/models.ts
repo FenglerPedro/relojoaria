@@ -230,7 +230,10 @@ export function buildWatch(id: ModelId, hi: boolean): Watch {
   const bumpEl = document.createElement("canvas");
   bumpEl.width = bumpEl.height = 1024;
   const bumpTex = new THREE.CanvasTexture(bumpEl);
-  const backMat = new THREE.MeshPhysicalMaterial({ map: engraveTex, bumpMap: bumpTex, bumpScale: 3, metalness: 1, roughness: 0.3, normalMap: s.brushed, normalScale: new THREE.Vector2(0.35, 0.35) });
+  const inkEl = document.createElement("canvas");
+  inkEl.width = inkEl.height = 1024;
+  const inkTex = new THREE.CanvasTexture(inkEl);
+  const backMat = new THREE.MeshPhysicalMaterial({ map: engraveTex, emissive: GLOW, emissiveMap: inkTex, emissiveIntensity: 0, bumpMap: bumpTex, bumpScale: 3, metalness: 1, roughness: 0.3, normalMap: s.brushed, normalScale: new THREE.Vector2(0.35, 0.35) });
   const backDisc = new THREE.Mesh(new THREE.CircleGeometry(1.5, 120), backMat);
   backDisc.rotation.y = Math.PI;
   backDisc.position.z = -0.47;
@@ -267,7 +270,8 @@ export function buildWatch(id: ModelId, hi: boolean): Watch {
     };
     paint(engraveEl.getContext("2d")!, S.case, id === "mitternacht" ? "#e8b06c" : "#3a1c0e");
     paint(bumpEl.getContext("2d")!, "#fff", "#000");
-    engraveTex.needsUpdate = bumpTex.needsUpdate = true;
+    paint(inkEl.getContext("2d")!, "#000", "#fff");
+    engraveTex.needsUpdate = bumpTex.needsUpdate = inkTex.needsUpdate = true;
   }
   engrave(1, "");
 
@@ -503,6 +507,7 @@ export function buildWatch(id: ModelId, hi: boolean): Watch {
     },
     setLume(v) {
       glow.emissiveIntensity = v * 1.1;
+      backMat.emissiveIntensity = v * 0.9;
       halos.forEach((h) => { h.opacity = v; h.visible = v > 0.01; });
       if (moon) (moon.material as THREE.MeshPhysicalMaterial).emissiveIntensity = v * 0.8;
     },
